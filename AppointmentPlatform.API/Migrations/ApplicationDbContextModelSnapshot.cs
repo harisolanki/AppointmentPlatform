@@ -122,13 +122,85 @@ namespace AppointmentPlatform.API.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<DateOnly>("AppointmentDate")
+                        .HasColumnType("date");
+
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<long>("CustomerId")
+                        .HasColumnType("bigint");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time(6)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<long?>("OrganizationId")
+                    b.Property<string>("Notes")
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<long>("ServiceId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("StaffId")
+                        .HasColumnType("bigint");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.HasIndex("ServiceId");
+
+                    b.HasIndex("StaffId");
+
+                    b.ToTable("Appointments");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.BusinessHour", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<TimeOnly>("ClosingTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsClosed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<TimeOnly>("OpeningTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<long>("OrganizationId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime?>("UpdatedOn")
@@ -138,7 +210,7 @@ namespace AppointmentPlatform.API.Migrations
 
                     b.HasIndex("OrganizationId");
 
-                    b.ToTable("Appointment");
+                    b.ToTable("BusinessHours");
                 });
 
             modelBuilder.Entity("AppointmentPlatform.API.Entities.Organization", b =>
@@ -152,6 +224,9 @@ namespace AppointmentPlatform.API.Migrations
                     b.Property<string>("Address")
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
+
+                    b.Property<bool>("AllowCustomerToChooseStaff")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("BusinessType")
                         .IsRequired()
@@ -212,6 +287,86 @@ namespace AppointmentPlatform.API.Migrations
                     b.ToTable("Organizations");
                 });
 
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.OrganizationHoliday", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateOnly>("HolidayDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("OrganizationHolidays");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.Payment", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<long>("AppointmentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("PaidOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("PaymentMethod")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PaymentStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TransactionId")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppointmentId")
+                        .IsUnique();
+
+                    b.ToTable("Payments");
+                });
+
             modelBuilder.Entity("AppointmentPlatform.API.Entities.RefreshToken", b =>
                 {
                     b.Property<long>("Id")
@@ -263,8 +418,23 @@ namespace AppointmentPlatform.API.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Color")
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("DurationInMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -273,7 +443,13 @@ namespace AppointmentPlatform.API.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long?>("OrganizationId")
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<long>("ServiceCategoryId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime?>("UpdatedOn")
@@ -283,7 +459,78 @@ namespace AppointmentPlatform.API.Migrations
 
                     b.HasIndex("OrganizationId");
 
-                    b.ToTable("Service");
+                    b.HasIndex("ServiceCategoryId");
+
+                    b.ToTable("Services");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.ServiceCategory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("ServiceCategories");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.StaffAssignedService", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("ServiceId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("StaffId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("UpdatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceId");
+
+                    b.HasIndex("StaffId");
+
+                    b.ToTable("StaffAssignedServices");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<long>", b =>
@@ -430,9 +677,70 @@ namespace AppointmentPlatform.API.Migrations
 
             modelBuilder.Entity("AppointmentPlatform.API.Entities.Appointment", b =>
                 {
-                    b.HasOne("AppointmentPlatform.API.Entities.Organization", null)
+                    b.HasOne("AppointmentPlatform.API.Entities.ApplicationUser", "Customer")
+                        .WithMany("CustomerAppointments")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AppointmentPlatform.API.Entities.Organization", "Organization")
                         .WithMany("Appointments")
-                        .HasForeignKey("OrganizationId");
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AppointmentPlatform.API.Entities.Service", "Service")
+                        .WithMany("Appointments")
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AppointmentPlatform.API.Entities.ApplicationUser", "Staff")
+                        .WithMany("StaffAppointments")
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Organization");
+
+                    b.Navigation("Service");
+
+                    b.Navigation("Staff");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.BusinessHour", b =>
+                {
+                    b.HasOne("AppointmentPlatform.API.Entities.Organization", "Organization")
+                        .WithMany("BusinessHours")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.OrganizationHoliday", b =>
+                {
+                    b.HasOne("AppointmentPlatform.API.Entities.Organization", "Organization")
+                        .WithMany("Holidays")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.Payment", b =>
+                {
+                    b.HasOne("AppointmentPlatform.API.Entities.Appointment", "Appointment")
+                        .WithOne("Payment")
+                        .HasForeignKey("AppointmentPlatform.API.Entities.Payment", "AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Appointment");
                 });
 
             modelBuilder.Entity("AppointmentPlatform.API.Entities.RefreshToken", b =>
@@ -448,9 +756,51 @@ namespace AppointmentPlatform.API.Migrations
 
             modelBuilder.Entity("AppointmentPlatform.API.Entities.Service", b =>
                 {
-                    b.HasOne("AppointmentPlatform.API.Entities.Organization", null)
+                    b.HasOne("AppointmentPlatform.API.Entities.Organization", "Organization")
                         .WithMany("Services")
-                        .HasForeignKey("OrganizationId");
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AppointmentPlatform.API.Entities.ServiceCategory", "ServiceCategory")
+                        .WithMany("Services")
+                        .HasForeignKey("ServiceCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+
+                    b.Navigation("ServiceCategory");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.ServiceCategory", b =>
+                {
+                    b.HasOne("AppointmentPlatform.API.Entities.Organization", "Organization")
+                        .WithMany("ServiceCategories")
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.StaffAssignedService", b =>
+                {
+                    b.HasOne("AppointmentPlatform.API.Entities.Service", "Service")
+                        .WithMany("StaffServices")
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AppointmentPlatform.API.Entities.ApplicationUser", "Staff")
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Service");
+
+                    b.Navigation("Staff");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
@@ -504,13 +854,43 @@ namespace AppointmentPlatform.API.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.ApplicationUser", b =>
+                {
+                    b.Navigation("CustomerAppointments");
+
+                    b.Navigation("StaffAppointments");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.Appointment", b =>
+                {
+                    b.Navigation("Payment");
+                });
+
             modelBuilder.Entity("AppointmentPlatform.API.Entities.Organization", b =>
                 {
                     b.Navigation("Appointments");
 
+                    b.Navigation("BusinessHours");
+
+                    b.Navigation("Holidays");
+
+                    b.Navigation("ServiceCategories");
+
                     b.Navigation("Services");
 
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.Service", b =>
+                {
+                    b.Navigation("Appointments");
+
+                    b.Navigation("StaffServices");
+                });
+
+            modelBuilder.Entity("AppointmentPlatform.API.Entities.ServiceCategory", b =>
+                {
+                    b.Navigation("Services");
                 });
 #pragma warning restore 612, 618
         }

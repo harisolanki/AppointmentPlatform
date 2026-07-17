@@ -1,4 +1,6 @@
-﻿namespace AppointmentPlatform.API.DTOs.Common
+﻿using AppointmentPlatform.API.DTOs.ServiceCategory.Responses;
+
+namespace AppointmentPlatform.API.DTOs.Common
 {
     public class ApiResponse<T>
     {
@@ -28,6 +30,16 @@
                 Message = message,
                 Errors = errors
             };
+        }
+
+        internal static ApiResponse<List<ServiceCategoryResponse>> SuccessResponse(string v, List<ServiceCategoryResponse> categories)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal static ApiResponse<ServiceCategoryResponse> SuccessResponse(string v, ServiceCategoryResponse category)
+        {
+            throw new NotImplementedException();
         }
     }
 }

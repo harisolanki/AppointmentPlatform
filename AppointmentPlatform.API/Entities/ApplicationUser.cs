@@ -19,5 +19,12 @@ namespace AppointmentPlatform.API.Entities
         public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
 
         public DateTime? UpdatedOn { get; set; }
+
+      
+        public virtual ICollection<Appointment> StaffAppointments { get; set; }
+            = new List<Appointment>();
+
+        public virtual ICollection<Appointment> CustomerAppointments { get; set; }
+            = new List<Appointment>();
     }
 }

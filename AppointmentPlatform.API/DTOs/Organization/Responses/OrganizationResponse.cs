@@ -27,5 +27,6 @@
         public string? Website { get; set; }
 
         public bool IsActive { get; set; }
+        public bool AllowCustomerToChooseStaff { get; set; }
     }
 }

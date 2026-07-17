@@ -103,7 +103,12 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<IOrganizationService, OrganizationService>();
 
+builder.Services.AddScoped<IServiceCategoryService, ServiceCategoryService>();
+
 builder.Services.AddScoped<IStaffService, StaffService>();
+
+builder.Services.AddHttpContextAccessor();
+
 var app = builder.Build();
 
 #region Middleware

@@ -42,6 +42,8 @@ namespace AppointmentPlatform.API.Entities
 
         public bool IsActive { get; set; } = true;
 
+        public bool AllowCustomerToChooseStaff { get; set; } = true;
+
         // Navigation Properties
         public virtual ICollection<ApplicationUser> Users { get; set; }
             = new List<ApplicationUser>();
@@ -51,5 +53,13 @@ namespace AppointmentPlatform.API.Entities
 
         public virtual ICollection<Appointment> Appointments { get; set; }
             = new List<Appointment>();
+
+        public virtual ICollection<ServiceCategory> ServiceCategories { get; set; }
+            = new List<ServiceCategory>();
+        public virtual ICollection<BusinessHour> BusinessHours { get; set; }
+            = new List<BusinessHour>();
+
+        public virtual ICollection<OrganizationHoliday> Holidays { get; set; }
+            = new List<OrganizationHoliday>();
     }
 }

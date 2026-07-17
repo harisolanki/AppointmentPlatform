@@ -40,7 +40,8 @@ namespace AppointmentPlatform.API.Services.Implementations
                 PhoneNumber = organization.PhoneNumber,
                 Email = organization.Email,
                 Website = organization.Website,
-                IsActive = organization.IsActive
+                IsActive = organization.IsActive,
+                AllowCustomerToChooseStaff = organization.AllowCustomerToChooseStaff
             };
 
             return ApiResponse<OrganizationResponse>.SuccessResponse(
@@ -71,6 +72,7 @@ namespace AppointmentPlatform.API.Services.Implementations
             organization.Email = request.Email;
             organization.Website = request.Website;
             organization.UpdatedOn = DateTime.UtcNow;
+            organization.AllowCustomerToChooseStaff = request.AllowCustomerToChooseStaff;
 
             await _context.SaveChangesAsync();
 
